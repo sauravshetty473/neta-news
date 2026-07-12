@@ -1,0 +1,8 @@
+# Activated with --spring.profiles.active=aws
+# Requires: AWS_REGION + credentials (env/profile/SSO), an S3 bucket, and
+# Bedrock model access for Anthropic Claude enabled in the console.
+netanews:
+  storage:
+    bucket: ${NETANEWS_BUCKET}
+  llm:
+    bedrock-model: anthropic.claude-haiku-4-5

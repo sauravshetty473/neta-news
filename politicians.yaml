@@ -1,0 +1,11 @@
+# Tracked politicians — edit freely; the scraper picks this up on restart.
+netanews:
+  politicians:
+    - Narendra Modi
+    - Rahul Gandhi
+    - Amit Shah
+    - Arvind Kejriwal
+    - Mamata Banerjee
+    - Yogi Adityanath
+    - Nitish Kumar
+    - M. K. Stalin

@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: dashboard
+  config:
+    import: "optional:file:./politicians.yaml,optional:file:../politicians.yaml"
+
+server:
+  port: 8080
+
+netanews:
+  storage:
+    root: data

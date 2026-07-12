@@ -1,0 +1,10 @@
+# Activated with --spring.profiles.active=aws
+# Requires: AWS_REGION + credentials, the S3 bucket, and the Athena table from
+# sql/athena_setup.sql (run MSCK REPAIR TABLE after new partitions land).
+netanews:
+  storage:
+    bucket: ${NETANEWS_BUCKET}
+  athena:
+    database: netanews
+    table: raw_articles
+    output-location: s3://${NETANEWS_BUCKET}/athena-results/

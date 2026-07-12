@@ -1,0 +1,9 @@
+target/
+data/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+dashboard/src/main/resources/static/
+node_modules/
+dashboard-ui/dist/

@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: processor
+  kafka:
+    bootstrap-servers: localhost:9092
+    listener:
+      type: batch
+    consumer:
+      group-id: processor
+      auto-offset-reset: earliest
+      max-poll-records: 500
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.value.default.type: com.netanews.common.Article
+        spring.json.trusted.packages: com.netanews.common
+        spring.json.use.type.headers: false
+
+netanews:
+  storage:
+    root: data
+  llm:
+    claude-binary: claude
+    claude-model: haiku
+    timeout-seconds: 180
+  summarizer:
+    initial-delay: PT20S
+    interval: PT30M
+    window-days: 2
+    max-headlines: 40

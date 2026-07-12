@@ -1,0 +1,15 @@
+services:
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: neta-news-kafka
+    ports:
+      - "9092:9092"
+    # The apache/kafka image ships a single-node KRaft default config that
+    # advertises localhost:9092 — exactly what we need for local dev.
+    # auto.create.topics.enable defaults to true, so the scraper can publish
+    # to raw-articles without pre-creating it.
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 5

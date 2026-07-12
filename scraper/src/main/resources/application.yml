@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: scraper
+  # Politician list lives at the repo root; both paths so the app works when
+  # launched from the repo root or from the module directory.
+  config:
+    import: "optional:file:./politicians.yaml,optional:file:../politicians.yaml"
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+netanews:
+  seen-urls-file: data/seen-urls.txt
+  scrape:
+    initial-delay: PT5S
+    interval: PT15M
